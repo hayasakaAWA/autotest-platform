@@ -1,0 +1,75 @@
+name: autotest-platform
+
+# 数据一律用「命名卷」，不用宿主机目录绑定。
+# 原因：Windows 下 Docker 的 bind mount 走 virtiofs/9p，DuckDB 依赖的文件锁
+# 在这种文件系统上不可靠，容易出现 "Could not set lock on file"。
+# 想直接看文件内容时，用 docker cp / docker compose exec 取即可（见文档）。
+volumes:
+  autotest-data:
+  autotest-uploads:
+  autotest-runtime:
+  autotest-ext:
+
+services:
+  # ------------------------------------------------------------------ 平台
+  platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: autotest-platform:1.0
+    container_name: autotest-platform
+    command: ["python", "docker/entrypoint.py"]
+    ports:
+      - "8000:8000"
+    environment:
+      # 生产部署务必换成随机长字符串
+      AUTOTEST_SECRET_KEY: "${AUTOTEST_SECRET_KEY:-change-me-in-production}"
+      # 容器内的 mock 是另一个容器，必须走服务名，不能用 127.0.0.1
+      AUTOTEST_MOCK_URL: "http://mock:8899"
+      # 首次启动自动写演示数据；生产环境设 0
+      AUTOTEST_SEED: "${AUTOTEST_SEED:-1}"
+      TZ: "Asia/Shanghai"
+    volumes:
+      - autotest-data:/app/data
+      - autotest-uploads:/app/uploads
+      - autotest-runtime:/app/runtime
+      # DuckDB 扩展是「平台相关」的二进制：宿主机（Windows）下的是
+      # windows_amd64，容器里要 linux_amd64，所以必须用独立的卷，
+      # 不能把宿主机的 .duckdb_ext 挂进来。
+      - autotest-ext:/app/.duckdb_ext
+    depends_on:
+      mock:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    restart: unless-stopped
+
+  # --------------------------------------------------- 被测系统（仅演示用）
+  # 接真实系统时，把这一节删掉，然后把环境里的 base_url 改成真实地址即可
+  mock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: autotest-platform:1.0
+    container_name: autotest-mock
+    command: ["python", "scripts/mock_server.py", "--port", "8899", "--host", "0.0.0.0"]
+    ports:
+      - "8899:8899"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8899/api/ping', timeout=3)"
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped

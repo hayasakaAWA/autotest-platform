@@ -1,0 +1,18 @@
+# 统一换行符，避免 Windows 提交、Linux 检出时出现整文件 diff
+* text=auto eol=lf
+
+# Windows 脚本保持 CRLF，双击/在 PowerShell 里更稳
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件不要做换行转换
+*.png binary
+*.jpg binary
+*.ico  binary
+*.xlsx binary
+*.duckdb binary
+
+# 让 GitHub 正确识别语言占比
+*.md linguist-documentation
+docs/* linguist-documentation

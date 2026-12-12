@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  background: #f0f2f5;
+}
+
+.page-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  height: 100%;
+}
+
+.stat-label {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.log-panel {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Cascadia Code', Consolas, Monaco, monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  padding: 12px 14px;
+  border-radius: 6px;
+  height: calc(100vh - 300px);
+  min-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.log-line-info {
+  color: #d4d4d4;
+}
+.log-line-pass {
+  color: #4ec9b0;
+}
+.log-line-fail {
+  color: #f14c4c;
+}
+.log-line-warn {
+  color: #dcdcaa;
+}
+.log-line-gray {
+  color: #808080;
+}
+.log-line-sys {
+  color: #569cd6;
+}
+
+.code-panel {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Cascadia Code', Consolas, Monaco, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border-radius: 6px;
+  max-height: 60vh;
+  overflow: auto;
+  white-space: pre;
+}
+
+.case-tree .ant-tree-node-content-wrapper {
+  width: 100%;
+}
+
+.method-tag {
+  font-family: Consolas, monospace;
+  font-weight: 600;
+  font-size: 11px;
+  padding: 0 5px;
+  border-radius: 3px;
+}

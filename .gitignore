@@ -1,0 +1,62 @@
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# ============ 运行时数据（不提交） ============
+# 数据库、执行工作区、日志、上传文件都是运行产物，克隆后由程序自动生成
+data/
+runtime/
+uploads/*
+!uploads/.gitkeep
+.duckdb_ext/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+
+# ============ 前端 ============
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.local
+npm-debug.log*
+
+# ============ 环境变量与密钥 ============
+.env
+.env.local
+*.pem
+*.key
+
+# ============ 编辑器 ============
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============ 操作系统 ============
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============ 日志与临时文件 ============
+*.log
+logs/
+.npm-cache/
+.tmp/
+tmp/
