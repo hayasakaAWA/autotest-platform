@@ -346,4 +346,4 @@ autotest-platform/
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 autotest-platform contributors
+[MIT](LICENSE) © 2026 Hayasaka ai
