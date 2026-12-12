@@ -1,6 +1,6 @@
 # Python 自动化测试用例管理与批量执行平台
 
-[![CI](https://github.com/USERNAME/autotest-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/autotest-platform/actions/workflows/ci.yml)
+[![CI](https://github.com/hayasaka-ai/autotest-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/hayasaka-ai/autotest-platform/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688)
 ![React](https://img.shields.io/badge/React-18-61dafb)
